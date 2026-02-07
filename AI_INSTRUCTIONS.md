@@ -2,7 +2,12 @@
 
 ## Project Overview
 
-This project provides AI-powered flight analysis tools to help find the best flight deals, optimal booking strategies, and pricing insights. It consists of 7 specialized slash commands that analyze different aspects of flight pricing and booking.
+This project provides AI-powered flight analysis tools to help find the best flight deals, optimal booking strategies, and pricing insights. It consists of 7 specialized commands that analyze different aspects of flight pricing and booking.
+
+Canonical, tool-agnostic sources:
+- Command registry: `commands.yaml`
+- Prompt files: `prompts/commands/`
+- Report template: `templates/report.md`
 
 ## Available Commands
 
@@ -98,12 +103,9 @@ AI Action:
 
 ### 4. Report File Location
 
-**All reports MUST be saved to**: `/reports/` directory
+**All reports MUST be saved to**: `reports/` directory
 
-**Full path format**:
-```
-/Users/krzysztofwielogorski/workspace/ai/flights/reports/YYYY-MM-DD_HHMM_ORIGIN-DEST_command.md
-```
+Use relative paths from the project root (for example: `reports/YYYY-MM-DD_HHMM_ORIGIN-DEST_command.md`).
 
 ### 5. Report Structure
 
@@ -134,7 +136,7 @@ Each report should include:
 
 **Report End**
 
-*Generated using Claude Code Flight Analysis Tools*
+*Generated using Flight Analysis Tools*
 *Commands used: [list of commands]*
 *For questions or updates, re-run the analysis with current pricing data*
 ```
@@ -153,7 +155,7 @@ Each report should include:
 2. Extract route: Paris (CDG/ORY) → New York (JFK/EWR/LGA)
 3. Generate analysis using hidden-route methodology
 4. Create filename: `2026-01-14_2230_CDG-NYC_hidden-route.md`
-5. Save to: `/reports/2026-01-14_2230_CDG-NYC_hidden-route.md`
+5. Save to: `reports/2026-01-14_2230_CDG-NYC_hidden-route.md`
 6. Confirm to user: "Report saved to reports/2026-01-14_2230_CDG-NYC_hidden-route.md"
 
 ### Example 2: Multi-Command Analysis
@@ -170,7 +172,7 @@ Each report should include:
 4. Based on response, run selected commands
 5. Combine into single report
 6. Create filename: `2026-01-14_2235_BER-SYD_full-analysis.md`
-7. Save to: `/reports/2026-01-14_2235_BER-SYD_full-analysis.md`
+7. Save to: `reports/2026-01-14_2235_BER-SYD_full-analysis.md`
 
 ### Example 3: Specific Strategy Analysis
 
@@ -184,7 +186,7 @@ Each report should include:
 2. Extract route: London → Bangkok
 3. Generate analysis focused on search behavior and monitoring
 4. Create filename: `2026-01-14_2240_LON-BKK_price-manip.md`
-5. Save to: `/reports/2026-01-14_2240_LON-BKK_price-manip.md`
+5. Save to: `reports/2026-01-14_2240_LON-BKK_price-manip.md`
 
 ### Example 4: Comparison Analysis
 
@@ -198,7 +200,7 @@ Each report should include:
 2. Extract route: Rome (FCO) → Dubai (DXB)
 3. Generate platform comparison analysis
 4. Create filename: `2026-01-14_2245_FCO-DXB_airline-ota.md`
-5. Save to: `/reports/2026-01-14_2245_FCO-DXB_airline-ota.md`
+5. Save to: `reports/2026-01-14_2245_FCO-DXB_airline-ota.md`
 
 ## Best Practices
 
@@ -212,7 +214,7 @@ Each report should include:
 2. **Save every analysis as a report**
    - Never generate analysis without saving it
    - Use proper filename format consistently
-   - Always save to `/reports/` directory
+   - Always save to `reports/` directory
 
 3. **Use appropriate commands**
    - Match user needs to command capabilities
@@ -289,7 +291,7 @@ This will analyze [what it does]. Does that sound right?"
 
 ### If reports folder doesn't exist:
 ```
-mkdir -p /Users/krzysztofwielogorski/workspace/ai/flights/reports
+mkdir -p reports
 ```
 
 ### If filename conflict exists:
@@ -302,7 +304,7 @@ Append sequence number: 2026-01-14_2250_LON-NYC_timing_2.md
 Before saving any report, verify:
 - [ ] Report contains comprehensive analysis
 - [ ] Filename follows convention exactly
-- [ ] File is saved to `/reports/` directory
+- [ ] File is saved to `reports/` directory
 - [ ] Date and time are current
 - [ ] Route is clearly identified
 - [ ] Command shortcut is correct

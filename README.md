@@ -6,6 +6,14 @@ Professional flight pricing analysis and optimization tools powered by AI.
 
 This project provides 7 specialized AI commands to analyze flight routes, find cheaper alternatives, optimize booking timing, and avoid pricing manipulation. Perfect for travelers who want to get the best flight deals using data-driven strategies.
 
+## AI Tool Compatibility
+
+This repo is tool-agnostic. Canonical sources for all AI tools:
+- `commands.yaml`
+- `prompts/commands/`
+- `templates/report.md`
+- `AI_COMPATIBILITY.md`
+
 ## Quick Start
 
 ### Available Commands
@@ -77,6 +85,7 @@ Each report includes:
 
 ```
 flights/
+├── commands.yaml          # Command registry (tool-agnostic)
 ├── .claude/
 │   └── commands/          # AI command definitions
 │       ├── hidden-route.md
@@ -88,6 +97,11 @@ flights/
 │       └── price-drop-watch.md
 ├── reports/               # Generated flight analyses
 │   └── YYYY-MM-DD_HHMM_ORIGIN-DEST_type.md
+├── prompts/               # Tool-agnostic prompts
+│   └── commands/          # Command prompt files
+├── templates/             # Shared report templates
+│   └── report.md
+├── AI_COMPATIBILITY.md    # Tool-agnostic usage guide
 ├── AI_INSTRUCTIONS.md     # Instructions for AI agents
 └── README.md             # This file
 ```
@@ -217,11 +231,12 @@ This project teaches you how to:
 ## Contributing
 
 To add new analysis commands:
-1. Create command file in `.claude/commands/`
-2. Follow existing prompt structure
-3. Update `AI_INSTRUCTIONS.md`
-4. Update this README
-5. Test with sample route
+1. Create command file in `prompts/commands/`
+2. Optionally mirror it in `.claude/commands/` for Claude compatibility
+3. Update `commands.yaml`
+4. Update `AI_INSTRUCTIONS.md`
+5. Update `README.md`
+6. Test with sample route
 
 ## Version History
 

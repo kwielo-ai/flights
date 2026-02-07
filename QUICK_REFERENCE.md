@@ -55,6 +55,13 @@
 
 All reports saved to: `reports/`
 
+## Tool-Agnostic Sources
+
+- Command registry: `commands.yaml`
+- Prompts: `prompts/commands/`
+- Report template: `templates/report.md`
+- Compatibility guide: `AI_COMPATIBILITY.md`
+
 Example filenames:
 - `2026-01-14_1100_WAW-SIN_full-analysis.md`
 - `2026-01-15_1430_NYC-LON_hidden-route.md`
@@ -111,8 +118,12 @@ Examples:
 
 ```
 flights/
+├── commands.yaml          # Command registry
 ├── .claude/commands/      # 7 AI commands
 ├── reports/              # Your flight analyses
+├── prompts/commands/      # Tool-agnostic prompts
+├── templates/report.md    # Report template
+├── AI_COMPATIBILITY.md    # Tool-agnostic usage
 ├── AI_INSTRUCTIONS.md    # For AI (don't edit)
 ├── README.md            # Full documentation
 ├── QUICK_REFERENCE.md   # This file
@@ -146,6 +157,7 @@ flights/
 
 - **Full documentation**: See `README.md`
 - **AI instructions**: See `AI_INSTRUCTIONS.md`
+- **Tool-agnostic guide**: See `AI_COMPATIBILITY.md`
 - **Past analyses**: Check `reports/` folder
 - **Command details**: See `.claude/commands/` folder
 
