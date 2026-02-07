@@ -1,0 +1,135 @@
+version: "1.0"
+project: "Flight Analysis AI Tools"
+
+reports:
+  directory: "reports"
+  filename_format: "YYYY-MM-DD_HHMM_ORIGIN-DEST_command.md"
+  route_rules:
+    use_iata_when_clear: true
+    separator: "-"
+    multiple_airports: "Use city name or primary code"
+  command_rules:
+    single_command: "Use filename_token from the command entry"
+    multiple_commands: "Use full-analysis or combined"
+
+inputs:
+  origin:
+    type: "string"
+    description: "Departure city or airport code"
+  destination:
+    type: "string"
+    description: "Arrival city or airport code"
+  dates:
+    type: "string"
+    description: "Travel dates or flexibility"
+    optional: true
+  priorities:
+    type: "string"
+    description: "Budget vs convenience, flexibility, risk tolerance"
+    optional: true
+
+outputs:
+  report_template: "templates/report.md"
+  required_sections:
+    - "Route Overview"
+    - "Analysis"
+    - "Recommendations"
+    - "Risk Assessment"
+    - "Summary"
+
+commands:
+  - id: "hidden-route"
+    name: "Hidden Route Optimizer"
+    aliases: ["/hidden-route"]
+    filename_token: "hidden-route"
+    purpose: "Find alternative routing strategies and hidden city opportunities"
+    inputs: ["origin", "destination", "dates", "priorities"]
+    output_sections:
+      - "Hidden City Ticketing"
+      - "Nearby Airport Alternatives"
+      - "Multi-Leg Combinations"
+      - "Split Ticketing Strategies"
+      - "Comparative Analysis"
+      - "Price Gap Explanation"
+      - "Legal and Practical Considerations"
+
+  - id: "timing-sweet-spot"
+    name: "Timing Sweet Spot"
+    aliases: ["/timing-sweet-spot", "timing"]
+    filename_token: "timing"
+    purpose: "Identify optimal booking windows and departure timing"
+    inputs: ["origin", "destination", "dates", "priorities"]
+    output_sections:
+      - "Booking Window"
+      - "Best Days to Book"
+      - "Cheapest Departure Periods"
+      - "Seasonal Pricing Patterns"
+
+  - id: "price-manipulation-detector"
+    name: "Price Manipulation Detector"
+    aliases: ["/price-manipulation-detector", "price-manip"]
+    filename_token: "price-manip"
+    purpose: "Analyze and avoid airline price inflation tactics"
+    inputs: ["origin", "destination", "dates", "priorities"]
+    output_sections:
+      - "Tracking Mechanisms"
+      - "Search Protocol"
+      - "Avoidance Strategy"
+
+  - id: "geo-pricing-bypass"
+    name: "Geo Pricing Bypass"
+    aliases: ["/geo-pricing-bypass", "geo-price"]
+    filename_token: "geo-price"
+    purpose: "Compare prices across different countries and currencies"
+    inputs: ["origin", "destination", "dates", "priorities"]
+    output_sections:
+      - "Market Comparison"
+      - "Legal Access Methods"
+      - "Payment Considerations"
+      - "Total Cost Comparison"
+
+  - id: "fare-rule-exploiter"
+    name: "Fare Rule Exploiter"
+    aliases: ["/fare-rule-exploiter", "fare-rules"]
+    filename_token: "fare-rules"
+    purpose: "Decode fare rules and optimize ticket class selection"
+    inputs: ["origin", "destination", "dates", "priorities"]
+    output_sections:
+      - "Ticket Class Restrictions"
+      - "Change and Cancellation Rules"
+      - "Routing Permissions"
+      - "Cost Optimization Strategies"
+
+  - id: "airline-vs-ota"
+    name: "Airline vs OTA"
+    aliases: ["/airline-vs-ota", "airline-ota"]
+    filename_token: "airline-ota"
+    purpose: "Compare airline direct vs OTA pricing and features"
+    inputs: ["origin", "destination", "dates", "priorities"]
+    output_sections:
+      - "Platform Comparison"
+      - "Fee Structures"
+      - "Service Quality"
+      - "Risk Tradeoffs"
+
+  - id: "price-drop-watch"
+    name: "Price Drop Watch"
+    aliases: ["/price-drop-watch", "price-watch"]
+    filename_token: "price-watch"
+    purpose: "Create price monitoring strategies without triggering increases"
+    inputs: ["origin", "destination", "dates", "priorities"]
+    output_sections:
+      - "Alert Setup"
+      - "Search Frequency Rules"
+      - "Timing Optimization"
+      - "Booking Decision Framework"
+
+  - id: "full-analysis"
+    name: "Full Analysis"
+    aliases: ["full-analysis", "combined"]
+    filename_token: "full-analysis"
+    purpose: "Combine multiple commands into one report"
+    inputs: ["origin", "destination", "dates", "priorities"]
+    output_sections:
+      - "Command-specific sections"
+      - "Unified recommendations"
